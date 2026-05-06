@@ -1,0 +1,6 @@
+autopush.ps1
+iniciar_autopush.bat
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
