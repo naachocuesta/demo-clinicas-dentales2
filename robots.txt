@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Bloquear acceso a archivos de configuración si se añaden
+Disallow: /.env
+Disallow: /config/
+Disallow: /admin/

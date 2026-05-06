@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── Cabeceras de seguridad ── -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;
+                 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+                 font-src 'self' https://fonts.gstatic.com;
+                 img-src 'self' data: https://images.unsplash.com https://*.unsplash.com https://lh3.googleusercontent.com;
+                 frame-src https://www.google.com;
+                 connect-src 'self';
+                 base-uri 'self';
+                 form-action 'self' https://formspree.io;" />
+
+  <title>Clínica Dental Nogal — Diagnóstico gratuito en Madrid</title>
+  <meta name="description" content="Diagnóstico gratuito, presupuesto cerrado el mismo día. 18 años cuidando sonrisas en Madrid. Pide tu cita ahora, sin compromiso." />
+  <meta property="og:title" content="Clínica Dental Nogal — Madrid" />
+  <meta property="og:description" content="Diagnóstico gratuito, presupuesto cerrado el mismo día. Sin sorpresas." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1629909615957-be38d48fbbe4?w=1200&h=630&fit=crop&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Schema.org LocalBusiness + Dentist -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["Dentist", "LocalBusiness"],
+    "name": "Clínica Dental Nogal",
+    "image": "https://clinicadentalnogal.es/logo.png",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle Mayor, 47",
+      "addressLocality": "Madrid",
+      "postalCode": "28013",
+      "addressCountry": "ES"
+    },
+    "telephone": "+34910000000",
+    "openingHours": ["Mo-Fr 09:00-20:30", "Sa 10:00-14:00"],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "380"
+    }
+  }
+  </script>
+  <!-- TODO: sustituir telephone, address y aggregateRating por datos reales -->
+
+  <!-- Google Fonts: Fraunces + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:    '#0E1B2C',
+            bone:   '#FAF6F0',
+            paper:  '#FFFFFF',
+            accent: '#B4894A',
+            sage:   '#5C7363',
+            rule:   '#1F2D40',
+            mute:   '#6B7A8F',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans:  ['Inter', 'system-ui', 'sans-serif'],
+          },
+          fontSize: {
+            'display': ['4.5rem', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+            'display-md': ['2.75rem', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+            'display-sm': ['2rem', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+            'h2':    ['3rem',   { lineHeight: '1.1',  letterSpacing: '-0.015em' }],
+            'h2-sm': ['2rem',   { lineHeight: '1.1',  letterSpacing: '-0.015em' }],
+            'h3':    ['1.75rem',{ lineHeight: '1.25' }],
+            'bodyL': ['1.1875rem', { lineHeight: '1.6' }],
+            'body':  ['1.0625rem', { lineHeight: '1.6' }],
+            'small': ['0.875rem',  { lineHeight: '1.5', letterSpacing: '0.02em' }],
+          },
+          maxWidth: {
+            'site': '1280px',
+          },
+          spacing: {
+            'section': '10rem',
+            'section-md': '6rem',
+            'section-sm': '4.5rem',
+          },
+          boxShadow: {
+            'card': '0 1px 0 rgba(14,27,44,0.06)',
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* ── Resets & globals ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      background-color: #FAF6F0;
+      color: #0E1B2C;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Prevent horizontal overflow on mobile */
+    body, main, section { max-width: 100vw; overflow-x: hidden; }
+
+    /* ── Typography helpers ── */
+    .font-serif { font-family: 'Fraunces', Georgia, serif; }
+    .label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #B4894A;
+    }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      display: inline-block;
+      background: #0E1B2C;
+      color: #FAF6F0;
+      padding: 0.875rem 2rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: transform 80ms ease, box-shadow 80ms ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(14,27,44,0.18);
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: #0E1B2C;
+      padding: 0.8125rem 2rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1.5px solid #0E1B2C;
+      cursor: pointer;
+      transition: transform 80ms ease, box-shadow 80ms ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(14,27,44,0.1);
+    }
+    .btn-accent {
+      display: inline-block;
+      background: #B4894A;
+      color: #FAF6F0;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: transform 80ms ease, box-shadow 80ms ease;
+      text-decoration: none;
+      width: 100%;
+      text-align: center;
+    }
+    .btn-accent:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(180,137,74,0.3);
+    }
+
+    /* ── Form inputs (underline style) ── */
+    .field-wrap { position: relative; padding-top: 1.25rem; }
+    .field-wrap label {
+      position: absolute;
+      top: 1.375rem;
+      left: 0;
+      font-size: 0.9375rem;
+      color: #6B7A8F;
+      pointer-events: none;
+      transition: top 160ms ease, font-size 160ms ease, color 160ms ease;
+    }
+    .field-wrap input,
+    .field-wrap textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(31,45,64,0.25);
+      padding: 0.375rem 0 0.5rem;
+      font-size: 1rem;
+      color: #0E1B2C;
+      outline: none;
+      transition: border-color 160ms ease;
+      font-family: 'Inter', sans-serif;
+      resize: none;
+    }
+    .field-wrap input:focus,
+    .field-wrap textarea:focus { border-bottom: 2px solid #B4894A; }
+    .field-wrap input:focus + label,
+    .field-wrap input:not(:placeholder-shown) + label,
+    .field-wrap textarea:focus + label,
+    .field-wrap textarea:not(:placeholder-shown) + label {
+      top: 0;
+      font-size: 0.75rem;
+      color: #B4894A;
+    }
+    .field-wrap input::placeholder,
+    .field-wrap textarea::placeholder { color: transparent; }
+
+    /* ── Divider ── */
+    .divider { border: none; border-top: 1px solid rgba(31,45,64,0.12); }
+
+    /* ── Header scroll state ── */
+    #site-header.scrolled {
+      background: rgba(250,246,240,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(14,27,44,0.08);
+    }
+
+    /* ── Section padding ── */
+    .py-section { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+    @media(min-width: 768px)  { .py-section { padding-top: 6rem; padding-bottom: 6rem; } }
+    @media(min-width: 1024px) { .py-section { padding-top: 10rem; padding-bottom: 10rem; } }
+
+    /* ── Trust bar number ── */
+    .trust-num {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 3rem;
+      font-weight: 600;
+      line-height: 1;
+      color: #0E1B2C;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Myth quote ── */
+    .myth-quote {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-style: italic;
+      line-height: 1.25;
+      color: #0E1B2C;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Case study pull quote ── */
+    .pull-quote {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-style: italic;
+      line-height: 1.3;
+      color: #0E1B2C;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Timeline step number ── */
+    .step-num {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 4rem;
+      font-weight: 600;
+      line-height: 1;
+      color: rgba(180,137,74,0.18);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── FAQ accordion ── */
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 0;
+      font-weight: 600;
+      font-size: 1.0625rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary .icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      transition: transform 200ms ease;
+    }
+    .faq-item[open] summary .icon { transform: rotate(45deg); }
+    .faq-item .answer {
+      padding-bottom: 1.25rem;
+      color: #6B7A8F;
+      font-size: 1rem;
+    }
+
+    /* ── WhatsApp float ── */
+    #wa-float {
+      display: none;
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 50;
+      width: 52px;
+      height: 52px;
+      background: #0E1B2C;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(14,27,44,0.25);
+      transition: transform 120ms ease;
+    }
+    #wa-float:hover { transform: scale(1.06); }
+    #wa-float.visible { display: flex; }
+
+    /* ── Cookie banner ── */
+    #cookie-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: #0E1B2C;
+      color: #FAF6F0;
+      padding: 0.875rem 1.5rem;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    #cookie-bar a { color: #B4894A; }
+    #cookie-bar.hidden { display: none; }
+
+    /* ── Scroll animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 500ms ease, transform 500ms ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Image desaturation treatment ── */
+    .img-treatment {
+      filter: saturate(0.92) brightness(1.03);
+    }
+
+    /* ── Confirmation state ── */
+    .form-success { display: none; }
+    .form-success.show { display: block; }
+    .form-fields.hide { display: none; }
+  </style>
+</head>
+
+<body class="bg-bone text-ink font-sans">
+
+<!-- ═══════════════════════════════════════════════════
+     01. HEADER
+═══════════════════════════════════════════════════ -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-40 h-[72px] bg-bone transition-all duration-200">
+  <div class="max-w-site mx-auto px-6 h-full flex items-center justify-between gap-4">
+
+    <!-- Logo -->
+    <a href="#" class="flex-shrink-0" aria-label="Clínica Dental Nogal — Inicio">
+      <span class="font-serif text-xl font-semibold text-ink tracking-tight leading-none">
+        Dental<span class="text-accent">·</span>Nogal
+      </span>
+      <!-- TODO: sustituir por logotipo SVG real de la clínica -->
+    </a>
+
+    <!-- Nav (hidden on mobile) -->
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-mute" aria-label="Menú principal">
+      <a href="#servicios" class="hover:text-ink transition-colors">Servicios</a>
+      <a href="#clinica" class="hover:text-ink transition-colors">La clínica</a>
+      <a href="#contacto" class="hover:text-ink transition-colors">Contacto</a>
+    </nav>
+
+    <!-- Right: phone + CTA -->
+    <div class="flex items-center gap-3 sm:gap-5">
+      <a href="tel:+34910000000"
+         class="flex items-center gap-1.5 text-ink font-semibold text-sm sm:text-base hover:text-accent transition-colors"
+         onclick="trackEvent('phone_click', 'header')">
+        <!-- TODO: sustituir número de teléfono -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.27a16 16 0 0 0 6 6l.92-1.76a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 14z"/></svg>
+        <span class="hidden sm:inline">91 000 00 00</span>
+      </a>
+      <a href="#formulario-hero" class="btn-primary text-sm py-2.5 px-4 sm:px-6">Pedir diagnóstico</a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════════
+     02. HERO + FORMULARIO
+═══════════════════════════════════════════════════ -->
+<section id="hero" class="pt-[72px] bg-bone overflow-hidden">
+  <div class="max-w-site mx-auto px-6 py-section">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+
+      <!-- Columna izquierda: 7 cols -->
+      <div class="lg:col-span-7 reveal">
+        <p class="label mb-5">Clínica dental · Madrid</p>
+
+        <h1 class="font-serif text-display-sm sm:text-display-md lg:text-display font-semibold text-ink mb-6 leading-[1.05]" style="letter-spacing:-0.02em;">
+          La sonrisa que llevas<br class="hidden sm:inline" />
+          posponiendo, en menos<br class="hidden sm:inline" />
+          visitas de las que crees.
+        </h1>
+
+        <p class="text-bodyL text-mute mb-8 max-w-xl">
+          Diagnóstico gratuito, presupuesto cerrado el mismo día y un equipo que lleva <!-- TODO: sustituir por dato real --> 18 años tratando a las mismas familias de Madrid.
+        </p>
+
+        <!-- Trust pills -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-ink mb-10">
+          <span><!-- TODO: sustituir por dato real -->+12.480 pacientes</span>
+          <span class="text-mute/40">·</span>
+          <span>Desde 2007</span>
+          <span class="text-mute/40">·</span>
+          <span>Financiación a 24 meses</span>
+        </div>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <a href="#formulario-hero" class="btn-primary">Solicita tu diagnóstico gratuito</a>
+          <a href="tel:+34910000000"
+             class="text-ink font-semibold hover:text-accent transition-colors text-sm"
+             onclick="trackEvent('phone_click', 'hero')">
+            o llámanos al <span class="font-semibold">91 000 00 00</span>
+            <!-- TODO: sustituir número -->
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna derecha: 5 cols — formulario -->
+      <div class="lg:col-span-5 reveal" style="transition-delay:80ms">
+        <div id="formulario-hero"
+             class="bg-paper border border-rule/10 shadow-card rounded-[4px] p-8 sm:p-10"
+             style="box-shadow: 0 2px 24px rgba(14,27,44,0.07)">
+
+          <p class="label mb-1">Diagnóstico gratuito</p>
+          <h2 class="font-serif text-2xl font-semibold text-ink mb-7 leading-tight">
+            Cuéntanos qué te preocupa.<br/>Nosotros nos encargamos de lo demás.
+          </h2>
+
+          <!-- Form fields -->
+          <form id="hero-form" class="form-fields space-y-5" novalidate>
+            <!-- Honeypot anti-spam -->
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <div class="field-wrap">
+              <input type="text" id="h-nombre" name="nombre" placeholder="Tu nombre" required autocomplete="given-name" />
+              <label for="h-nombre">Tu nombre</label>
+            </div>
+            <div class="field-wrap">
+              <input type="tel" id="h-telefono" name="telefono" placeholder="Teléfono" required autocomplete="tel" />
+              <label for="h-telefono">Teléfono</label>
+            </div>
+            <div class="field-wrap">
+              <input type="email" id="h-email" name="email" placeholder="Email" required autocomplete="email" />
+              <label for="h-email">Email</label>
+            </div>
+            <div class="field-wrap">
+              <textarea id="h-mensaje" name="mensaje" placeholder="¿Qué te preocupa?" rows="2"></textarea>
+              <label for="h-mensaje">¿Qué te preocupa? <span class="text-mute/60">(opcional)</span></label>
+            </div>
+
+            <!-- Privacidad -->
+            <label class="flex items-start gap-3 cursor-pointer mt-2">
+              <input type="checkbox" name="privacidad" required
+                     class="mt-0.5 flex-shrink-0 accent-accent w-4 h-4" />
+              <span class="text-sm text-mute leading-snug">
+                He leído cómo tratáis mis datos.
+                <a href="#" class="text-ink underline underline-offset-2 hover:text-accent transition-colors">Política de privacidad.</a>
+              </span>
+            </label>
+
+            <button type="submit" class="btn-accent mt-2">
+              Quiero mi diagnóstico gratis
+            </button>
+            <p class="text-center text-sm text-mute pt-1">
+              Te llamamos en menos de 24&nbsp;h. Sin compromiso, sin pagos.
+            </p>
+          </form>
+
+          <!-- Estado de confirmación -->
+          <div class="form-success text-center py-8">
+            <svg class="mx-auto mb-4" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="20" fill="#5C7363" fill-opacity="0.12"/>
+              <path d="M13 20.5l5.5 5.5 9-11" stroke="#5C7363" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="font-serif text-xl font-semibold text-ink mb-2">Hemos recibido tu solicitud.</p>
+            <p class="text-mute text-sm">Te llamamos en menos de 24&nbsp;h. Puedes guardarnos el número: <a href="tel:+34910000000" class="text-ink font-semibold">91 000 00 00</a>.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     03. BARRA DE CONFIANZA
+═══════════════════════════════════════════════════ -->
+<section id="confianza" class="bg-paper border-y border-rule/10">
+  <div class="max-w-site mx-auto px-6 py-12 reveal">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-8 items-center">
+
+      <div class="text-center lg:text-left">
+        <!-- TODO: sustituir por dato real -->
+        <p class="trust-num">18</p>
+        <p class="text-sm text-mute mt-1 leading-snug">años abriendo cada mañana</p>
+      </div>
+
+      <div class="text-center lg:text-left">
+        <!-- TODO: sustituir por dato real -->
+        <p class="trust-num">12.480</p>
+        <p class="text-sm text-mute mt-1 leading-snug">pacientes que han vuelto</p>
+      </div>
+
+      <div class="text-center lg:text-left col-span-2 md:col-span-1">
+        <!-- TODO: sustituir por dato real -->
+        <p class="trust-num flex items-baseline gap-1 justify-center lg:justify-start">
+          4,9<span class="text-accent text-2xl ml-0.5">★</span>
+        </p>
+        <p class="text-sm text-mute mt-1 leading-snug">
+          <!-- TODO: sustituir por dato real -->
+          sobre 380 reseñas en Google
+        </p>
+      </div>
+
+      <div class="text-center lg:text-left">
+        <p class="trust-num">7</p>
+        <p class="text-sm text-mute mt-1 leading-snug">especialistas en plantilla</p>
+      </div>
+
+      <div class="text-center lg:text-left flex flex-col items-center lg:items-start gap-1">
+        <div class="flex items-center gap-2">
+          <!-- Icono colegio -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4894A" stroke-width="1.5" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span class="font-semibold text-sm text-ink">Colegio Oficial</span>
+        </div>
+        <p class="text-sm text-mute leading-snug">Odontólogos de Madrid</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     04. SERVICIOS
+═══════════════════════════════════════════════════ -->
+<section id="servicios" class="bg-bone py-section">
+  <div class="max-w-site mx-auto px-6">
+
+    <div class="reveal mb-14">
+      <p class="label mb-4">01 — Servicios</p>
+      <h2 class="font-serif text-h2-sm lg:text-h2 font-semibold text-ink leading-tight max-w-xl">
+        Hacemos pocas cosas.<br/>Las hacemos muy bien.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-rule/10 reveal">
+
+      <!-- Implantes -->
+      <div class="bg-bone p-8 flex flex-col gap-4 hover:bg-paper transition-colors duration-200">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0E1B2C" stroke-width="1.2" aria-hidden="true">
+          <rect x="12" y="2" width="8" height="12" rx="2"/>
+          <path d="M10 14h12l2 16H10L12 14z"/>
+          <path d="M14 14v4M18 14v4"/>
+        </svg>
+        <h3 class="font-sans font-semibold text-xl text-ink">Implantes dentales</h3>
+        <p class="text-mute text-body leading-relaxed">La solución fija, cómoda y duradera cuando falta un diente.</p>
+        <a href="#formulario-hero" class="text-sm font-semibold text-ink hover:text-accent transition-colors mt-auto">Saber más →</a>
+      </div>
+
+      <!-- Ortodoncia -->
+      <div class="bg-bone p-8 flex flex-col gap-4 hover:bg-paper transition-colors duration-200">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0E1B2C" stroke-width="1.2" aria-hidden="true">
+          <ellipse cx="16" cy="20" rx="12" ry="8"/>
+          <path d="M8 18 Q10 14 16 14 Q22 14 24 18"/>
+          <circle cx="12" cy="19" r="1.5" fill="#0E1B2C"/>
+          <circle cx="16" cy="19" r="1.5" fill="#0E1B2C"/>
+          <circle cx="20" cy="19" r="1.5" fill="#0E1B2C"/>
+        </svg>
+        <h3 class="font-sans font-semibold text-xl text-ink">Ortodoncia invisible</h3>
+        <p class="text-mute text-body leading-relaxed">Alineadores transparentes que se quitan para comer. Sin brackets, sin complejos.</p>
+        <a href="#formulario-hero" class="text-sm font-semibold text-ink hover:text-accent transition-colors mt-auto">Saber más →</a>
+      </div>
+
+      <!-- Estética -->
+      <div class="bg-bone p-8 flex flex-col gap-4 hover:bg-paper transition-colors duration-200">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0E1B2C" stroke-width="1.2" aria-hidden="true">
+          <path d="M6 20 Q16 28 26 20"/>
+          <path d="M8 18 Q16 8 24 18"/>
+          <path d="M12 18 L12 21M16 17 L16 22M20 18 L20 21"/>
+        </svg>
+        <h3 class="font-sans font-semibold text-xl text-ink">Estética dental</h3>
+        <p class="text-mute text-body leading-relaxed">Blanqueamiento, carillas y composite. Cambios visibles desde la primera sesión.</p>
+        <a href="#formulario-hero" class="text-sm font-semibold text-ink hover:text-accent transition-colors mt-auto">Saber más →</a>
+      </div>
+
+      <!-- Endodoncia -->
+      <div class="bg-bone p-8 flex flex-col gap-4 hover:bg-paper transition-colors duration-200">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0E1B2C" stroke-width="1.2" aria-hidden="true">
+          <path d="M10 8 Q16 4 22 8 L24 28 Q16 30 8 28 Z"/>
+          <path d="M16 12 L16 26M13 14 L16 12 L19 14"/>
+        </svg>
+        <h3 class="font-sans font-semibold text-xl text-ink">Endodoncia</h3>
+        <p class="text-mute text-body leading-relaxed">Cuando el diente duele, lo salvamos. Sin dolor gracias a anestesia moderna.</p>
+        <a href="#formulario-hero" class="text-sm font-semibold text-ink hover:text-accent transition-colors mt-auto">Saber más →</a>
+      </div>
+
+      <!-- Periodoncia -->
+      <div class="bg-bone p-8 flex flex-col gap-4 hover:bg-paper transition-colors duration-200">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0E1B2C" stroke-width="1.2" aria-hidden="true">
+          <path d="M6 24 Q6 12 16 10 Q26 12 26 24"/>
+          <path d="M10 24 Q10 16 16 15 Q22 16 22 24"/>
+          <path d="M6 24 h20"/>
+        </svg>
+        <h3 class="font-sans font-semibold text-xl text-ink">Periodoncia</h3>
+        <p class="text-mute text-body leading-relaxed">Las encías son la base de todo. Las tratamos antes de que el problema llegue más lejos.</p>
+        <a href="#formulario-hero" class="text-sm font-semibold text-ink hover:text-accent transition-colors mt-auto">Saber más →</a>
+      </div>
+
+      <!-- Odontopediatría -->
+      <div class="bg-bone p-8 flex flex-col gap-4 hover:bg-paper transition-colors duration-200">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0E1B2C" stroke-width="1.2" aria-hidden="true">
+          <circle cx="16" cy="10" r="5"/>
+          <path d="M10 22 Q10 16 16 16 Q22 16 22 22"/>
+          <path d="M8 28 Q8 22 16 22 Q24 22 24 28"/>
+        </svg>
+        <h3 class="font-sans font-semibold text-xl text-ink">Odontopediatría</h3>
+        <p class="text-mute text-body leading-relaxed">Para los más pequeños de la familia. Sin miedo, sin carreras, con tiempo.</p>
+        <a href="#formulario-hero" class="text-sm font-semibold text-ink hover:text-accent transition-colors mt-auto">Saber más →</a>
+      </div>
+
+    </div>
+
+    <!-- CTA servicios -->
+    <div class="reveal mt-12 pt-8 border-t border-rule/10 text-center">
+      <p class="text-mute mb-4">¿No sabes qué necesitas? Para eso está el diagnóstico.</p>
+      <a href="#formulario-hero" class="btn-secondary">Pedir diagnóstico gratuito</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     05. DIAGNÓSTICO GRATUITO
+═══════════════════════════════════════════════════ -->
+<section id="diagnostico" class="bg-paper py-section border-y border-rule/10">
+  <div class="max-w-site mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+      <!-- Imagen -->
+      <div class="reveal order-2 lg:order-1">
+        <div class="aspect-[3/2] overflow-hidden rounded-[4px]">
+          <img
+            src="https://images.unsplash.com/photo-1629909615957-be38d48fbbe4?w=900&h=600&fit=crop&q=80"
+            alt="Consulta de Clínica Dental Nogal con equipamiento moderno y luz cálida"
+            class="w-full h-full object-cover img-treatment"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- Contenido -->
+      <div class="reveal order-1 lg:order-2" style="transition-delay:80ms">
+        <p class="label mb-4">02 — Diagnóstico gratuito</p>
+        <h2 class="font-serif text-h2-sm lg:text-h2 font-semibold text-ink leading-tight mb-8">
+          15 minutos.<br/>Cero euros.<br/>Cero compromiso.
+        </h2>
+
+        <ul class="space-y-0 mb-10">
+          <li class="py-4 border-t border-rule/12 flex gap-4 items-start">
+            <span class="text-accent font-semibold text-sm mt-0.5 flex-shrink-0">—</span>
+            <p class="text-body text-ink">Revisión clínica completa con un especialista, no con un comercial.</p>
+          </li>
+          <li class="py-4 border-t border-rule/12 flex gap-4 items-start">
+            <span class="text-accent font-semibold text-sm mt-0.5 flex-shrink-0">—</span>
+            <p class="text-body text-ink">Radiografía panorámica si hace falta, incluida.</p>
+          </li>
+          <li class="py-4 border-t border-rule/12 flex gap-4 items-start">
+            <span class="text-accent font-semibold text-sm mt-0.5 flex-shrink-0">—</span>
+            <p class="text-body text-ink">Plan de tratamiento por escrito, con presupuesto cerrado.</p>
+          </li>
+          <li class="py-4 border-t border-b border-rule/12 flex gap-4 items-start">
+            <span class="text-accent font-semibold text-sm mt-0.5 flex-shrink-0">—</span>
+            <p class="text-body text-ink">Sin presión para reservar. Te lo llevas a casa y lo piensas.</p>
+          </li>
+        </ul>
+
+        <a href="#formulario-hero" class="btn-primary">Solicitar diagnóstico gratis</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     06. SOBRE LA CLÍNICA
+═══════════════════════════════════════════════════ -->
+<section id="clinica" class="bg-bone py-section">
+  <div class="max-w-site mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+      <!-- Foto -->
+      <div class="lg:col-span-5 reveal">
+        <div class="aspect-[4/5] overflow-hidden rounded-[4px]">
+          <img
+            src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&h=875&fit=crop&q=80"
+            alt="Dr. Alejandro Nogal, fundador y director de Clínica Dental Nogal"
+            class="w-full h-full object-cover img-treatment"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- Texto -->
+      <div class="lg:col-span-7 reveal" style="transition-delay:80ms">
+        <p class="label mb-4">03 — La clínica</p>
+        <h2 class="font-serif text-h2-sm lg:text-h2 font-semibold text-ink leading-tight mb-8">
+          Empezamos en 2007 con<br class="hidden lg:inline" /> un sillón y un compresor<br class="hidden lg:inline" /> de segunda mano.
+        </h2>
+
+        <div class="space-y-5 text-body text-ink max-w-lg">
+          <p>
+            El doctor Alejandro Nogal abrió esta clínica con una idea sencilla: que ir al dentista no tiene que ser una experiencia que uno evite. Empezó en un local de 60 metros cuadrados en Chamberí, con un equipo pequeño y una agenda que tardó seis meses en llenarse. Hoy, <!-- TODO: sustituir por dato real --> 18 años después, seguimos en el mismo barrio, con siete especialistas y las mismas caras en recepción.
+          </p>
+          <p>
+            Lo que nos diferencia no es la tecnología —aunque tenemos TAC propio y escáner intraoral—, sino la filosofía: presupuesto cerrado antes de empezar, tiempo de consulta real, y la honestidad de decirte cuándo algo puede esperar y cuándo no puede. Estamos en <strong>Calle Mayor, 47, en pleno centro de Madrid</strong>, a dos minutos del metro Ópera.
+          </p>
+        </div>
+
+        <!-- Datos prácticos -->
+        <div class="mt-10 space-y-0">
+          <div class="flex flex-col sm:flex-row gap-1 sm:gap-8 py-3.5 border-t border-rule/10">
+            <span class="text-sm text-mute w-32 flex-shrink-0">Dirección</span>
+            <span class="text-sm font-medium text-ink">Calle Mayor, 47 · 28013 Madrid</span>
+            <!-- TODO: sustituir dirección -->
+          </div>
+          <div class="flex flex-col sm:flex-row gap-1 sm:gap-8 py-3.5 border-t border-rule/10">
+            <span class="text-sm text-mute w-32 flex-shrink-0">Horario</span>
+            <span class="text-sm font-medium text-ink">Lunes–viernes 9:00–20:30 · Sábados 10:00–14:00</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-1 sm:gap-8 py-3.5 border-t border-rule/10">
+            <span class="text-sm text-mute w-32 flex-shrink-0">Teléfono</span>
+            <a href="tel:+34910000000" class="text-sm font-medium text-ink hover:text-accent transition-colors" onclick="trackEvent('phone_click', 'clinica')">
+              91 000 00 00 <!-- TODO: sustituir -->
+            </a>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-1 sm:gap-8 py-3.5 border-t border-b border-rule/10">
+            <span class="text-sm text-mute w-32 flex-shrink-0">Aparcamiento</span>
+            <span class="text-sm font-medium text-ink">Parking Ópera a 3 minutos a pie</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     07. CASO DE ÉXITO
+═══════════════════════════════════════════════════ -->
+<section id="caso" class="bg-paper py-section border-y border-rule/10">
+  <div class="max-w-site mx-auto px-6">
+
+    <div class="reveal mb-12">
+      <p class="label mb-4">04 — Un caso real</p>
+      <h2 class="font-serif text-h2-sm lg:text-h2 font-semibold text-ink leading-tight">
+        Marta llevaba 12 años<br/>sin sonreír en las fotos.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+
+      <!-- Fotos antes/después -->
+      <div class="lg:col-span-7 reveal">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <div class="aspect-[3/4] overflow-hidden rounded-[4px]">
+              <img
+                src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=450&h=600&fit=crop&crop=top&q=80"
+                alt="Antes del tratamiento — Marta, 42 años"
+                class="w-full h-full object-cover img-treatment grayscale-[30%]"
+                style="filter: saturate(0.7) brightness(0.97);"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-xs text-mute mt-2 text-center tracking-wide uppercase">Antes</p>
+          </div>
+          <div>
+            <div class="aspect-[3/4] overflow-hidden rounded-[4px]">
+              <img
+                src="https://images.unsplash.com/photo-1554151228-14d9def656e4?w=450&h=600&fit=crop&crop=top&q=80"
+                alt="Después del tratamiento — Marta, 42 años, con nueva sonrisa"
+                class="w-full h-full object-cover img-treatment"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-xs text-mute mt-2 text-center tracking-wide uppercase">Después</p>
+          </div>
+        </div>
+        <p class="text-sm text-mute mt-3 italic text-center">
+          Marta, 42. Tratamiento: ortodoncia invisible + blanqueamiento. 9 meses.
+        </p>
+
+        <!-- Pull quote -->
+        <blockquote class="mt-8 pl-6 border-l-2 border-accent">
+          <p class="pull-quote">
+            "Vine porque mi hija me pidió que sonriera en su comunión. Ahora soy yo la que pide las fotos."
+          </p>
+          <footer class="mt-3 text-sm text-mute font-medium">— Marta G., 42 años · Madrid</footer>
+        </blockquote>
+      </div>
+
+      <!-- Texto + box lateral -->
+      <div class="lg:col-span-5 reveal" style="transition-delay:80ms">
+        <div class="space-y-5 text-body text-ink">
+          <p>
+            Marta llegó a nosotros un martes de febrero, casi de pasada. Llevaba años diciéndose que ya lo haría. Tenía los dientes más o menos bien, pero esa pequeña torsión del incisivo lateral le hacía cerrar la boca en casi todas las fotos.
+          </p>
+          <p>
+            En el diagnóstico vimos que con ortodoncia invisible sería suficiente, y que le podíamos añadir un blanqueamiento al final del tratamiento sin coste extra de tiempo. Nueve meses después, sin haber faltado a ninguna revisión, tenía el resultado que ves.
+          </p>
+          <p>
+            Hoy viene a sus revisiones anuales y trae a sus hijos.
+          </p>
+        </div>
+
+        <!-- Box de datos del caso -->
+        <div class="mt-8 bg-bone border border-rule/10 rounded-[4px] p-6 space-y-0">
+          <p class="label mb-4">Datos del caso</p>
+          <div class="flex justify-between py-3 border-t border-rule/10 text-sm">
+            <span class="text-mute">Tratamiento</span>
+            <span class="font-medium text-ink text-right">Ortodoncia + blanqueamiento</span>
+          </div>
+          <div class="flex justify-between py-3 border-t border-rule/10 text-sm">
+            <span class="text-mute">Duración</span>
+            <span class="font-medium text-ink">9 meses</span>
+          </div>
+          <div class="flex justify-between py-3 border-t border-rule/10 text-sm">
+            <span class="text-mute">Visitas</span>
+            <span class="font-medium text-ink">8 revisiones</span>
+          </div>
+          <div class="flex justify-between py-3 border-t border-rule/10 text-sm">
+            <span class="text-mute">Financiación</span>
+            <span class="font-medium text-ink">12 meses sin intereses</span>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-8 border-t border-rule/10">
+          <p class="text-mute mb-4">¿Llevas tiempo posponiendo el tuyo?</p>
+          <a href="#formulario-hero" class="btn-primary">Pedir diagnóstico gratuito</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     08. LO QUE ESCUCHAMOS CADA SEMANA
+═══════════════════════════════════════════════════ -->
+<section id="mitos" class="bg-bone py-section">
+  <div class="max-w-site mx-auto px-6">
+
+    <div class="reveal mb-14">
+      <p class="label mb-4">05 — Mitos que cuestan dientes</p>
+      <h2 class="font-serif text-h2-sm lg:text-h2 font-semibold text-ink leading-tight max-w-2xl">
+        Lo que escuchamos cada semana en consulta (y por qué nos preocupa).
+      </h2>
+    </div>
+
+    <div class="space-y-0">
+
+      <!-- Mito 1 -->
+      <div class="py-10 border-t border-rule/12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 reveal">
+        <div class="lg:col-span-6">
+          <p class="myth-quote">"Yo es que si no me duele, no voy. Para qué."</p>
+        </div>
+        <div class="lg:col-span-6 flex items-center">
+          <p class="text-body text-mute">
+            El 85% de las caries no duelen hasta que llegan al nervio. Cuando duele, ya no toca empaste, toca endodoncia. Y la diferencia son 60&nbsp;€ contra 600&nbsp;€.
+          </p>
+        </div>
+      </div>
+
+      <!-- Mito 2 -->
+      <div class="py-10 border-t border-rule/12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 reveal">
+        <div class="lg:col-span-6">
+          <p class="myth-quote">"Pago una limpieza cada dos años y voy sobrado."</p>
+        </div>
+        <div class="lg:col-span-6 flex items-center">
+          <p class="text-body text-mute">
+            La placa se calcifica en sarro a los 14 días. Una limpieza cada dos años es como ducharse en Navidades y en San Juan.
+          </p>
+        </div>
+      </div>
+
+      <!-- Mito 3 -->
+      <div class="py-10 border-t border-rule/12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 reveal">
+        <div class="lg:col-span-6">
+          <p class="myth-quote">"Mi abuelo no fue al dentista en su vida y llegó a los 92."</p>
+        </div>
+        <div class="lg:col-span-6 flex items-center">
+          <p class="text-body text-mute">
+            Tu abuelo también fumaba sin filtro. Sobrevivir no es lo mismo que masticar bien a los 70.
+          </p>
+        </div>
+      </div>
+
+      <!-- Mito 4 -->
+      <div class="py-10 border-t border-b border-rule/12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 reveal">
+        <div class="lg:col-span-6">
+          <p class="myth-quote">"Es que los dentistas estáis carísimos."</p>
+        </div>
+        <div class="lg:col-span-6 flex items-center">
+          <p class="text-body text-mute">
+            Lo entendemos. Por eso el primer paso aquí no cuesta nada y el presupuesto es cerrado por escrito. Tú decides después.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA mitos -->
+    <div class="reveal mt-12 text-center">
+      <p class="text-mute mb-5">¿Te has reconocido en alguna? No pasa nada. Empezar es gratis.</p>
+      <a href="#formulario-hero" class="btn-primary">Solicitar diagnóstico gratis</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     09. CÓMO SERÁ TU PRIMERA VISITA
+═══════════════════════════════════════════════════ -->
+<section id="primera-visita" class="bg-paper py-section border-y border-rule/10">
+  <div class="max-w-site mx-auto px-6">
+
+    <div class="reveal mb-14">
+      <p class="label mb-4">06 — Tu primera visita</p>
+      <h2 class="font-serif text-h2-sm lg:text-h2 font-semibold text-ink leading-tight">
+        Sin sorpresas. Te contamos<br/>exactamente qué va a pasar.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 reveal">
+
+      <div class="flex flex-col gap-4">
+        <p class="step-num">01</p>
+        <h3 class="font-sans font-semibold text-lg text-ink leading-snug">Reservas en 2 minutos.</h3>
+        <p class="text-body text-mute">Rellenas el formulario o nos llamas. Te confirmamos la hora ese mismo día.</p>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <p class="step-num">02</p>
+        <h3 class="font-sans font-semibold text-lg text-ink leading-snug">Llegas. Sin esperas.</h3>
+        <p class="text-body text-mute">Café o agua mientras esperas. Te recibe el especialista, no recepción.</p>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <p class="step-num">03</p>
+        <h3 class="font-sans font-semibold text-lg text-ink leading-snug">Diagnóstico de 15 minutos.</h3>
+        <p class="text-body text-mute">Revisión, radiografía si hace falta, conversación. Sin prisa, sin venta.</p>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <p class="step-num">04</p>
+        <h3 class="font-sans font-semibold text-lg text-ink leading-snug">Te vas con un plan.</h3>
+        <p class="text-body text-mute">Por escrito, con precios cerrados. Sin firmar nada. Te lo llevas y decides.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     10. TESTIMONIOS
+═══════════════════════════════════════════════════ -->
+<section id="testimonios" class="bg-bone py-section">
+  <div class="max-w-site mx-auto px-6">
+
+    <div class="reveal mb-14">
+      <p class="label mb-4">07 — Lo dicen ellos</p>
+      <h2 class="font-serif text-h2-sm lg:text-h2 font-semibold text-ink leading-tight">
+        Sin editar. Casi.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+
+      <!-- Testimonio 1 -->
+      <div class="bg-paper border border-rule/10 rounded-[4px] p-8 shadow-card flex flex-col gap-5">
+        <div class="flex gap-1" aria-label="5 estrellas">
+          <span class="text-accent text-sm">★★★★★</span>
+        </div>
+        <p class="text-body text-ink italic leading-relaxed flex-1">
+          "Llevaba años con miedo al dentista, desde pequeña. Aquí no me tuvieron que convencer de nada. Solo explicarme. Llevo dos años viniendo y ya no lo pospongo."
+        </p>
+        <div class="flex items-center gap-3 mt-2">
+          <div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face&q=80"
+                 alt="Retrato de Laura M." class="w-full h-full object-cover img-treatment" loading="lazy" />
+          </div>
+          <div>
+            <p class="font-semibold text-sm text-ink">Laura M.</p>
+            <p class="text-xs text-mute">Madrid · Paciente desde 2022</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonio 2 -->
+      <div class="bg-paper border border-rule/10 rounded-[4px] p-8 shadow-card flex flex-col gap-5">
+        <div class="flex gap-1" aria-label="5 estrellas">
+          <span class="text-accent text-sm">★★★★★</span>
+        </div>
+        <p class="text-body text-ink italic leading-relaxed flex-1">
+          "Me hicieron el implante en tres sesiones. Me dijeron exactamente cuánto iba a costar antes de empezar y no hubo ninguna sorpresa. Eso no es fácil de encontrar."
+        </p>
+        <div class="flex items-center gap-3 mt-2">
+          <div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face&q=80"
+                 alt="Retrato de Carlos R." class="w-full h-full object-cover img-treatment" loading="lazy" />
+          </div>
+          <div>
+            <p class="font-semibold text-sm text-ink">Carlos R.</p>
+            <p class="text-xs text-mute">Madrid · Paciente desde 2021</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonio 3 -->
+      <div class="bg-paper border border-rule/10 rounded-[4px] p-8 shadow-card flex flex-col gap-5">
+        <div class="flex gap-1" aria-label="5 estrellas">
+          <span class="text-accent text-sm">★★★★★</span>
+        </div>
+        <p class="text-body text-ink italic leading-relaxed flex-1">
+          "Traje a mis dos hijos, de 8 y 11 años. Salieron con ganas de volver. Eso creo que lo dice todo."
+        </p>
+        <div class="flex items-center gap-3 mt-2">
+          <div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&h=80&fit=crop&crop=face&q=80"
+                 alt="Retrato de Elena P." class="w-full h-full object-cover img-treatment" loading="lazy" />
+          </div>
+          <div>
+            <p class="font-semibold text-sm text-ink">Elena P.</p>
+            <p class="text-xs text-mute">Pozuelo · Paciente desde 2020</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Google rating -->
+    <div class="reveal mt-10 pt-8 border-t border-rule/10 flex items-center justify-center gap-3 flex-wrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+      </svg>
+      <!-- TODO: sustituir por link real a Google My Business -->
+      <a href="#" class="text-sm font-semibold text-ink hover:text-accent transition-colors" target="_blank" rel="noopener">
+        <!-- TODO: sustituir por dato real -->
+        4,9 ★ en Google · Ver las 380 reseñas →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     11. FINANCIACIÓN
+═══════════════════════════════════════════════════ -->
+<section id="financiacion" class="bg-paper py-section border-y border-rule/10">
+  <div class="max-w-site mx-auto px-6">
+
+    <div class="reveal mb-14">
+      <p class="label mb-4">08 — Financiación</p>
+      <h2 class="font-serif text-h2-sm lg:text-h2 font-semibold text-ink leading-tight max-w-xl">
+        Si el tratamiento te conviene, el calendario lo decides tú.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+
+      <div class="bg-bone border border-rule/10 rounded-[4px] p-8 flex flex-col gap-4">
+        <p class="label">Pago al contado</p>
+        <p class="font-serif text-4xl font-semibold text-ink">5%</p>
+        <p class="text-sm text-mute">de descuento sobre el presupuesto total.</p>
+        <hr class="divider my-2" />
+        <p class="text-body text-ink">La opción más sencilla si el importe es asumible de una vez.</p>
+      </div>
+
+      <div class="bg-ink border border-rule/10 rounded-[4px] p-8 flex flex-col gap-4">
+        <p class="label text-bone/60">Hasta 12 meses</p>
+        <p class="font-serif text-4xl font-semibold text-bone">0%</p>
+        <p class="text-sm text-bone/60">de intereses. Sin ningún coste adicional.</p>
+        <hr class="border-t border-bone/10 my-2" />
+        <p class="text-body text-bone/80">Dividimos el total en cuotas iguales. Lo gestionamos nosotros directamente.</p>
+      </div>
+
+      <div class="bg-bone border border-rule/10 rounded-[4px] p-8 flex flex-col gap-4">
+        <p class="label">Hasta 60 meses</p>
+        <p class="font-serif text-4xl font-semibold text-ink">Cómodo</p>
+        <p class="text-sm text-mute">con financiera externa. TAE según condiciones vigentes.</p>
+        <!-- TODO: indicar TAE real según condiciones vigentes -->
+        <hr class="divider my-2" />
+        <p class="text-body text-ink">Para tratamientos de mayor importe. Lo tramitamos en la primera visita.</p>
+      </div>
+
+    </div>
+
+    <p class="reveal mt-8 text-center text-mute text-sm">
+      Lo hablamos en la primera visita. Sin sorpresas.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     12. FAQ
+═══════════════════════════════════════════════════ -->
+<section id="faq" class="bg-bone py-section">
+  <div class="max-w-site mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+
+      <div class="lg:col-span-4 reveal">
+        <p class="label mb-4">09 — Preguntas frecuentes</p>
+        <h2 class="font-serif text-h2-sm lg:text-[2.25rem] font-semibold text-ink leading-tight">
+          Lo que nos preguntan antes de venir.
+        </h2>
+      </div>
+
+      <div class="lg:col-span-8 reveal" style="transition-delay:60ms">
+        <div class="space-y-0">
+
+          <details class="faq-item" aria-label="Pregunta frecuente">
+            <summary>
+              ¿Cuánto cuesta la primera visita?
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="answer">
+              La primera visita de diagnóstico es completamente gratuita. Incluye revisión clínica, radiografía si es necesaria y un plan de tratamiento por escrito con presupuesto cerrado. Sin compromiso para seguir.
+            </p>
+          </details>
+
+          <hr class="divider" />
+
+          <details class="faq-item">
+            <summary>
+              ¿Tenéis financiación sin intereses?
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="answer">
+              Sí, ofrecemos financiación hasta 12 meses sin intereses directamente desde la clínica, sin necesidad de gestionar nada con un banco. Para importes mayores trabajamos con financiera externa hasta 60 meses. Lo explicamos todo en la primera visita. <a href="#formulario-hero" class="text-ink underline hover:text-accent transition-colors">Pide cita aquí.</a>
+            </p>
+          </details>
+
+          <hr class="divider" />
+
+          <details class="faq-item">
+            <summary>
+              ¿Cuánto tarda un implante de principio a fin?
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="answer">
+              Depende de cada caso, pero el proceso habitual oscila entre 3 y 6 meses: colocación del implante, período de oseointegración y colocación de la corona definitiva. En el diagnóstico te damos un calendario exacto con las visitas previstas.
+            </p>
+          </details>
+
+          <hr class="divider" />
+
+          <details class="faq-item">
+            <summary>
+              ¿Aceptáis seguros dentales?
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="answer">
+              Trabajamos con los principales seguros dentales: Adeslas, Asisa, DKV, Mapfre y Sanitas, entre otros. <!-- TODO: confirmar lista de seguros aceptados --> Llámanos o escríbenos y comprobamos tu cobertura antes de la cita.
+            </p>
+          </details>
+
+          <hr class="divider" />
+
+          <details class="faq-item">
+            <summary>
+              ¿Tratáis a niños?
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="answer">
+              Sí, tenemos especialista en odontopediatría. Tratamos a niños desde los 3 años con un protocolo adaptado para que la experiencia no genere miedo. La primera visita infantil también es gratuita.
+            </p>
+          </details>
+
+          <hr class="divider" />
+
+          <details class="faq-item">
+            <summary>
+              ¿Qué pasa si tengo miedo al dentista?
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="answer">
+              Muchos de nuestros pacientes llegaron con ese mismo miedo. El primer paso es siempre solo hablar: qué te preocupa, qué experiencias malas has tenido. No hacemos nada sin explicarlo antes. Trabajamos con sedación consciente si el caso lo requiere.
+            </p>
+          </details>
+
+          <hr class="divider" />
+
+          <details class="faq-item">
+            <summary>
+              ¿Hacéis urgencias?
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="answer">
+              Sí. Reservamos huecos de urgencia cada día en horario de mañana. Si tienes dolor, llámanos al <a href="tel:+34910000000" class="text-ink font-semibold hover:text-accent transition-colors" onclick="trackEvent('phone_click', 'faq')">91 000 00 00</a> <!-- TODO: sustituir número --> y te atendemos el mismo día siempre que sea posible.
+            </p>
+          </details>
+
+          <hr class="divider" />
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     13. CTA FINAL + MAPA
+═══════════════════════════════════════════════════ -->
+<section id="contacto" class="bg-paper py-section border-y border-rule/10">
+  <div class="max-w-site mx-auto px-6">
+
+    <div class="reveal mb-12 text-center">
+      <p class="label mb-4">Contacto</p>
+      <h2 class="font-serif text-h2-sm lg:text-h2 font-semibold text-ink leading-tight">
+        El primer paso es una<br/>llamada de 30 segundos.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+
+      <!-- Formulario duplicado -->
+      <div class="reveal">
+        <div class="bg-bone border border-rule/10 rounded-[4px] p-8 sm:p-10"
+             style="box-shadow: 0 2px 16px rgba(14,27,44,0.05)">
+          <h3 class="font-sans font-semibold text-xl text-ink mb-6">Pide tu diagnóstico gratis</h3>
+
+          <form id="footer-form" class="form-fields space-y-5" novalidate>
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <div class="field-wrap">
+              <input type="text" id="f-nombre" name="nombre" placeholder="Tu nombre" required autocomplete="given-name" />
+              <label for="f-nombre">Tu nombre</label>
+            </div>
+            <div class="field-wrap">
+              <input type="tel" id="f-telefono" name="telefono" placeholder="Teléfono" required autocomplete="tel" />
+              <label for="f-telefono">Teléfono</label>
+            </div>
+            <div class="field-wrap">
+              <input type="email" id="f-email" name="email" placeholder="Email" required autocomplete="email" />
+              <label for="f-email">Email</label>
+            </div>
+            <div class="field-wrap">
+              <textarea id="f-mensaje" name="mensaje" placeholder="¿Qué te preocupa?" rows="2"></textarea>
+              <label for="f-mensaje">¿Qué te preocupa? <span class="text-mute/60">(opcional)</span></label>
+            </div>
+
+            <label class="flex items-start gap-3 cursor-pointer mt-2">
+              <input type="checkbox" name="privacidad" required class="mt-0.5 flex-shrink-0 accent-accent w-4 h-4" />
+              <span class="text-sm text-mute leading-snug">
+                He leído cómo tratáis mis datos.
+                <a href="#" class="text-ink underline underline-offset-2 hover:text-accent transition-colors">Política de privacidad.</a>
+              </span>
+            </label>
+
+            <button type="submit" class="btn-accent mt-2">Quiero mi diagnóstico gratis</button>
+            <p class="text-center text-sm text-mute pt-1">Te llamamos en menos de 24&nbsp;h. Sin compromiso.</p>
+          </form>
+
+          <div class="form-success text-center py-8">
+            <svg class="mx-auto mb-4" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="20" fill="#5C7363" fill-opacity="0.12"/>
+              <path d="M13 20.5l5.5 5.5 9-11" stroke="#5C7363" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="font-serif text-xl font-semibold text-ink mb-2">Hemos recibido tu solicitud.</p>
+            <p class="text-mute text-sm">Te llamamos en menos de 24&nbsp;h.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapa + datos de contacto -->
+      <div class="reveal flex flex-col gap-8" style="transition-delay:80ms">
+        <!-- Mapa placeholder -->
+        <div class="aspect-[4/3] overflow-hidden rounded-[4px] bg-mute/10 relative">
+          <!-- TODO: sustituir por iframe de Google Maps con estilo escala de grises -->
+          <iframe
+            title="Mapa Clínica Dental Nogal"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.428!2d-3.7122!3d40.4165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDI0JzU5LjQiTiAzwrA0Mic0NC4wIlc!5e0!3m2!1ses!2ses!4v1620000000000!5m2!1ses!2ses"
+            class="w-full h-full border-0 grayscale"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          <!-- TODO: sustituir src del iframe por el embed real de Google Maps de la clínica -->
+        </div>
+
+        <!-- Datos de contacto -->
+        <div class="space-y-0">
+          <div class="flex items-start gap-4 py-4 border-t border-rule/10">
+            <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4894A" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <p class="font-semibold text-sm text-ink">Calle Mayor, 47 · 28013 Madrid</p>
+              <!-- TODO: sustituir dirección -->
+              <p class="text-sm text-mute">A 2 minutos del metro Ópera</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 py-4 border-t border-rule/10">
+            <svg class="flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4894A" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <p class="text-sm text-ink">Lun–Vie 9:00–20:30 · Sáb 10:00–14:00</p>
+          </div>
+          <div class="flex items-center gap-4 py-4 border-t border-rule/10">
+            <svg class="flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4894A" stroke-width="1.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.27a16 16 0 0 0 6 6l.92-1.76a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 14z"/></svg>
+            <a href="tel:+34910000000" class="text-sm font-semibold text-ink hover:text-accent transition-colors" onclick="trackEvent('phone_click', 'footer_contact')">
+              91 000 00 00 <!-- TODO: sustituir -->
+            </a>
+          </div>
+          <div class="flex items-center gap-4 py-4 border-t border-rule/10">
+            <svg class="flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4894A" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:hola@clinicadentalnogal.es" class="text-sm font-semibold text-ink hover:text-accent transition-colors">
+              hola@clinicadentalnogal.es <!-- TODO: sustituir -->
+            </a>
+          </div>
+          <div class="flex items-center gap-4 py-4 border-t border-b border-rule/10">
+            <svg class="flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="#B4894A" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            <!-- TODO: sustituir link de WhatsApp con número real -->
+            <a href="https://wa.me/34910000000?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20informaci%C3%B3n%20sobre%20el%20diagn%C3%B3stico%20gratuito."
+               class="text-sm font-semibold text-ink hover:text-accent transition-colors"
+               target="_blank" rel="noopener"
+               onclick="trackEvent('whatsapp_click', 'footer')">
+              WhatsApp directo
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     14. FOOTER
+═══════════════════════════════════════════════════ -->
+<footer class="bg-ink text-bone">
+  <div class="max-w-site mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-16">
+
+      <!-- Clínica -->
+      <div class="flex flex-col gap-4">
+        <span class="font-serif text-lg font-semibold text-bone tracking-tight">
+          Dental<span class="text-accent">·</span>Nogal
+        </span>
+        <!-- TODO: sustituir por logo SVG real -->
+        <p class="text-sm text-bone/60 leading-relaxed">
+          Clínica Dental Nogal<br/>
+          Calle Mayor, 47 · 28013 Madrid<br/><!-- TODO: sustituir -->
+          <a href="tel:+34910000000" class="hover:text-accent transition-colors" onclick="trackEvent('phone_click', 'footer')">91 000 00 00</a>
+          <!-- TODO: sustituir -->
+        </p>
+        <p class="text-xs text-bone/40">Lun–Vie 9:00–20:30 · Sáb 10:00–14:00</p>
+      </div>
+
+      <!-- Legal -->
+      <div class="flex flex-col gap-3">
+        <p class="text-xs font-semibold uppercase tracking-widest text-bone/40 mb-1">Legal</p>
+        <a href="#" class="text-sm text-bone/60 hover:text-bone transition-colors">Aviso legal</a>
+        <a href="#" class="text-sm text-bone/60 hover:text-bone transition-colors">Política de privacidad</a>
+        <a href="#" class="text-sm text-bone/60 hover:text-bone transition-colors">Política de cookies</a>
+        <!-- TODO: enlazar a páginas legales reales -->
+      </div>
+
+      <!-- Redes -->
+      <div class="flex flex-col gap-3">
+        <p class="text-xs font-semibold uppercase tracking-widest text-bone/40 mb-1">Síguenos</p>
+        <a href="#" class="text-sm text-bone/60 hover:text-bone transition-colors flex items-center gap-2" target="_blank" rel="noopener">
+          <!-- TODO: sustituir por link de Instagram real -->
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </a>
+        <a href="#" class="text-sm text-bone/60 hover:text-bone transition-colors flex items-center gap-2" target="_blank" rel="noopener">
+          <!-- TODO: sustituir por link de Google My Business real -->
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          Reseñas en Google
+        </a>
+      </div>
+
+    </div>
+
+    <hr class="border-t border-bone/10 mt-12 mb-6" />
+    <p class="text-xs text-bone/30 text-center">
+      &copy; 2025 Clínica Dental Nogal. Todos los derechos reservados.
+      <!-- TODO: actualizar año automáticamente o manualmente -->
+    </p>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════
+     WhatsApp flotante (solo móvil, tras 30% scroll)
+═══════════════════════════════════════════════════ -->
+<a id="wa-float"
+   href="https://wa.me/34910000000?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20informaci%C3%B3n%20sobre%20el%20diagn%C3%B3stico%20gratuito."
+   target="_blank"
+   rel="noopener"
+   aria-label="Contactar por WhatsApp"
+   onclick="trackEvent('whatsapp_click', 'float')">
+  <!-- TODO: sustituir número de WhatsApp -->
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+  </svg>
+</a>
+
+
+<!-- ═══════════════════════════════════════════════════
+     Banner de cookies (mínimo legal)
+═══════════════════════════════════════════════════ -->
+<div id="cookie-bar" role="dialog" aria-label="Aviso de cookies" aria-live="polite">
+  <p class="flex-1 text-xs text-bone/80">
+    Usamos cookies propias y de terceros para analítica básica.
+    <a href="#" class="underline">Más información.</a>
+    <!-- TODO: enlazar a política de cookies real -->
+  </p>
+  <div class="flex gap-3 flex-shrink-0">
+    <button id="cookie-reject" class="text-xs text-bone/50 hover:text-bone transition-colors px-3 py-1.5 border border-bone/20 rounded-sm">
+      Solo las necesarias
+    </button>
+    <button id="cookie-accept" class="text-xs text-bone bg-accent hover:bg-accent/90 transition-colors px-3 py-1.5 rounded-sm font-medium">
+      Aceptar
+    </button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  // ── Analytics helper (stub hasta conectar GA4/Meta Pixel) ──
+  function trackEvent(name, location) {
+    // TODO: conectar con GA4: gtag('event', name, { event_label: location });
+    // TODO: conectar con Meta Pixel: fbq('track', name, { location });
+    if (window.gtag) window.gtag('event', name, { event_label: location });
+    if (window.fbq) window.fbq('track', name, { location: location });
+  }
+  window.trackEvent = trackEvent;
+
+  // ── Header scroll ──
+  var header = document.getElementById('site-header');
+  var scrolled = false;
+  window.addEventListener('scroll', function () {
+    var now = window.scrollY > 20;
+    if (now !== scrolled) {
+      scrolled = now;
+      header.classList.toggle('scrolled', scrolled);
+    }
+  }, { passive: true });
+
+  // ── Reveal on scroll ──
+  var revealItems = document.querySelectorAll('.reveal');
+  var revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  revealItems.forEach(function (el) { revealObserver.observe(el); });
+
+  // ── WhatsApp flotante: aparece tras 30% scroll, solo en móvil ──
+  var waFloat = document.getElementById('wa-float');
+  var waVisible = false;
+  function checkWaFloat() {
+    if (window.innerWidth > 768) return;
+    var pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    var shouldShow = pct > 30;
+    if (shouldShow !== waVisible) {
+      waVisible = shouldShow;
+      waFloat.classList.toggle('visible', waVisible);
+    }
+  }
+  window.addEventListener('scroll', checkWaFloat, { passive: true });
+
+  // ── Scroll depth tracking ──
+  var depths = { 25: false, 50: false, 75: false, 100: false };
+  window.addEventListener('scroll', function () {
+    var pct = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+    Object.keys(depths).forEach(function (d) {
+      if (!depths[d] && pct >= parseInt(d)) {
+        depths[d] = true;
+        trackEvent('scroll_depth', d + '%');
+      }
+    });
+  }, { passive: true });
+
+  // ── Form: tracking on view & focus ──
+  ['hero-form', 'footer-form'].forEach(function (id) {
+    var form = document.getElementById(id);
+    if (!form) return;
+
+    // form_view
+    var formObs = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        trackEvent('form_view', id);
+        formObs.disconnect();
+      }
+    }, { threshold: 0.3 });
+    formObs.observe(form);
+
+    // form_start
+    var started = false;
+    form.querySelectorAll('input, textarea').forEach(function (el) {
+      el.addEventListener('focus', function () {
+        if (!started) {
+          started = true;
+          trackEvent('form_start', id);
+        }
+      });
+    });
+  });
+
+  // ── Form submit ──
+  function handleSubmit(e) {
+    e.preventDefault();
+    var form = e.currentTarget;
+    var wrap = form.closest('.bg-paper, .bg-bone');
+
+    // Validación básica
+    var nombre = form.querySelector('[name="nombre"]');
+    var telefono = form.querySelector('[name="telefono"]');
+    var email = form.querySelector('[name="email"]');
+    var privacidad = form.querySelector('[name="privacidad"]');
+
+    if (!nombre.value.trim() || !telefono.value.trim() || !email.value.trim() || !privacidad.checked) {
+      // Marcar campos vacíos
+      [nombre, telefono, email].forEach(function (el) {
+        if (!el.value.trim()) el.style.borderBottomColor = '#c0392b';
+      });
+      if (!privacidad.checked) privacidad.style.outline = '2px solid #c0392b';
+      return;
+    }
+
+    trackEvent('form_submit', form.id);
+
+    // TODO: enviar datos al backend / endpoint de captación (Formspree, Netlify Forms, etc.)
+    // fetch('/api/leads', { method: 'POST', body: new FormData(form) });
+
+    // Mostrar confirmación
+    form.classList.add('hide');
+    var success = wrap ? wrap.querySelector('.form-success') : null;
+    if (success) success.classList.add('show');
+  }
+
+  document.getElementById('hero-form').addEventListener('submit', handleSubmit);
+  document.getElementById('footer-form').addEventListener('submit', handleSubmit);
+
+  // ── Cookies ──
+  var cookieBar = document.getElementById('cookie-bar');
+  if (localStorage.getItem('cookie-consent')) {
+    cookieBar.classList.add('hidden');
+  }
+  document.getElementById('cookie-accept').addEventListener('click', function () {
+    localStorage.setItem('cookie-consent', 'all');
+    cookieBar.classList.add('hidden');
+  });
+  document.getElementById('cookie-reject').addEventListener('click', function () {
+    localStorage.setItem('cookie-consent', 'essential');
+    cookieBar.classList.add('hidden');
+  });
+
+})();
+</script>
+
+<!-- ═══════════════════════════════════════════════════
+     TODO antes de publicar:
+     1. Logo, fotos reales (interior, equipo, pacientes antes/después con consentimiento) y número de teléfono / dirección / email reales.
+     2. Cifras reales: años de experiencia, pacientes atendidos, número de reseñas Google; enlace real a Google My Business y a Instagram.
+     3. IDs de pixel: instalar GA4 (gtag) y Meta Pixel / TikTok Pixel, y conectar el endpoint de captación del formulario (Formspree, Make, backend propio).
+═══════════════════════════════════════════════════ -->
+
+</body>
+</html>
